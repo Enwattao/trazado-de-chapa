@@ -1,0 +1,14 @@
+/* Tablet: tamaño táctil, sin cambiar ninguna cota ni cálculo. */
+button,.zoom button,.back,.switcher button,.step-head button{min-height:44px}
+.zoom button{min-width:44px}
+.field input{height:44px;font-size:1rem}
+.fields label,.hint{font-size:.875rem}
+.fields select,#teeUnits{min-height:44px}
+.toggle{min-height:48px}
+.table td,.table th{padding-block:11px}
+.table summary,.examples summary{min-height:42px;padding-block:10px}
+#editor .switcher{display:none}
+@media (orientation:portrait){
+ #editor .layout{grid-template-columns:minmax(0,1fr)}
+ #editor .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

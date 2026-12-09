@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Trazado de chapa para calorifugado: calcula el codo y sigue sus marcas en pantalla."><title>Trazado de chapa · Taller</title><link rel="stylesheet" href="style.css?v=29"><script defer src="geometry.js?v=27"></script><script defer src="gore-profile.js?v=27"></script><script defer src="figures.js?v=30"></script><script defer src="gore-preview.js?v=26"></script><script defer src="catalog.js?v=25"></script><script defer src="live-preview.js?v=30"></script><script defer src="app.js?v=30"></script></head>
+<body><header><div class="wrap top"><div class="brand"><svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><rect width="42" height="42" rx="8" fill="#184643"/><path d="M11 30V12h19M13 24l6-6 5 3 6-7M17 29v-4m6 4v-5m6 5v-8" stroke="#d4f1de" stroke-width="2" fill="none"/></svg><div><strong>Trazado de chapa</strong><small>CALORIFUGADO</small></div></div><span class="badge">Vista previa · 30</span></div></header>
+<main class="wrap" id="workspace">
+<section id="home"><p class="kicker">MENÚ DE TALLER</p><h1>Elige una figura</h1><p class="sub">Toca un dibujo para abrir sus medidas y el trazado.</p>
+<nav id="pieces" class="catalog" aria-label="Catálogo de figuras"></nav>
+<div class="catalog-key"><span>Con cotas de prueba</span><span>Pendiente de plantilla</span></div>
+</section>
+<section id="sketch" class="card sketch" hidden>
+<button id="sketchBack" class="back" type="button">Volver a figuras</button><p class="kicker">PENDIENTE DE PLANTILLA</p>
+<h1 id="sketchTitle"></h1><p id="sketchSub" class="sub"></p><div id="sketchIcon"></div>
+<h2>Qué hace falta para darle cotas</h2><p id="sketchMeasures"></p><p class="notice">Boceto orientativo; no es un plano de corte.</p>
+</section>
+<section id="editor" hidden>
+<div class="intro"><div><button id="backHome" type="button" class="back">‹ Volver a figuras</button><h1 id="pieceTitle">Codo normal</h1><p id="pieceSub" class="sub">Calcula el perfil de media virola y lleva las marcas a la chapa.</p></div><div class="switcher" aria-label="Simulación de orientación"><button id="wide" type="button" aria-pressed="true">Horizontal</button><button id="tall" type="button" aria-pressed="false">Vertical</button></div></div>
+<div class="layout">
+<section class="card inputs"><div class="sect"><div><p class="kicker">ENTRADA</p><h2>Medidas de la pieza</h2></div></div>
+<form id="inputs"><p id="error" class="error" role="alert" hidden></p><figure id="livePiece" class="live-piece" hidden><div class="live-head"><strong>Dibujo en directo</strong><div class="zoom" aria-label="Zoom de la pieza"><button id="liveMinus" type="button" aria-label="Reducir vista de la pieza">−</button><button id="liveReset" type="button" aria-label="Restablecer zoom de la pieza">100%</button><button id="livePlus" type="button" aria-label="Ampliar vista de la pieza">+</button></div></div><div id="liveVisual" tabindex="0" aria-label="Dibujo desplazable de la pieza"></div><figcaption id="liveCaption"></figcaption></figure><figure id="goreActive" class="gore-active gore-views" hidden><div class="gore-zoom-bar"><span>Detalle del dibujo</span><div class="zoom" aria-label="Zoom del zepelín"><button id="goreZoomOut" type="button" aria-label="Reducir dibujo del zepelín" disabled>−</button><button id="goreZoomReset" type="button" aria-label="Restablecer zoom del zepelín">100%</button><button id="goreZoomIn" type="button" aria-label="Ampliar dibujo del zepelín">+</button></div></div><div id="goreActiveVisual" tabindex="0" aria-label="Dibujo ampliable del zepelín"></div><figcaption id="goreActiveCaption"></figcaption><div id="goreCloseUp" hidden><div id="goreCloseUpVisual"></div><p id="goreCloseUpCaption"></p></div></figure><label id="teeUnitsField" class="hint" hidden>Medida de las bocas <select id="teeUnits"><option value="diameter">Diámetro Ø</option><option value="perimeter">Perímetro</option></select></label><div id="fields" class="fields"></div>
+<div id="branchSeamField" hidden><span id="branchSeamLabel">Costura del ramal</span><div id="branchSeam" class="patterns" role="group" aria-labelledby="branchSeamLabel"></div></div><p class="hint" id="inputHint"></p>
+<section id="gorePreview" class="gore-preview" aria-labelledby="gorePreviewTitle" hidden>
+ <h3 id="gorePreviewTitle">El zepelín al cambiar las medidas</h3>
+ <div class="fields gore-extra" id="goreOptions">
+ <label>Perímetro de la base <span class="field"><input id="gorePerim" inputmode="decimal"><b>mm</b></span></label>
+ <label>Perfil del fondo <select id="goreProfile"><option value="two" selected>Dos arcos</option><option value="ellipse">Elíptico / rebajado</option></select></label>
+ <label data-two hidden>Paralelas del arco chico <span class="field"><input id="goreMinor" inputmode="numeric" value="5"><b>ud.</b></span></label>
+ <label data-two hidden>Paralelas del arco grande <span class="field"><input id="goreMajor" inputmode="numeric" value="10"><b>ud.</b></span></label>
+ <label>Ajuste en la base <select id="goreBase"><option value="tangent">Circunscrito · tangente</option><option value="perimeter">Radio compensado · punto a punto</option></select></label>
+ <label>Agujeros por borde <span class="field"><input id="goreHoles" inputmode="numeric" value="0"><b>ud.</b></span></label>
+</div>
+<p class="table-hint" id="goreTwoHint" hidden>Arco chico junto a la base; arco grande hacia la punta. Los radios salen en el dibujo.</p>
+<p class="table-hint" id="goreHolesHint" hidden>Puntos sobre la línea interior del bordón. Paso orientativo; no usar para taladrar sin comprobarlo en taller.</p>
+<div id="goreRebateWrap" hidden><label class="gore-range" for="goreRebate">Ajuste del rebaje elíptico <output id="goreRebateOut" for="goreRebate">54 %</output></label>
+<input id="goreRebate" class="gore-slider" type="range" min="0" max="100" step="1" value="54"></div>
+<div id="goreFormats" class="patterns" role="group" aria-label="Forma del gajo"></div>
+ <label class="gore-range" for="goreArc">Arco de curvatura <output id="goreDegrees" for="goreArc">0°</output></label>
+ <input id="goreArc" aria-label="Arco de curvatura" type="range" min="0" max="90" value="0" step="1">
+ <p class="table-hint">0° = recto · 90° = curvatura máxima</p>
+ <div id="goreViews" class="gore-views">
+  <figure><div id="goreSide"></div><figcaption>Alzado de la pieza</figcaption></figure>
+  <figure><div id="goreAbove"></div><figcaption>Reparto visto desde arriba</figcaption></figure>
+  <figure><div id="goreFlat"></div><figcaption>Gajo plano · base a la izquierda</figcaption></figure>
+ </div>
+ <p class="table-hint" id="goreMeasureNote">Toca un campo para ver dónde se mide.</p>
+</section><div id="method" class="patterns" hidden></div><div id="layoutMode" class="patterns" role="group" aria-label="Tipo de despiece" hidden></div>
+<label class="toggle"><div><strong>Modo guiado</strong><small>Una marca cada vez</small></div><input id="guide" type="checkbox" role="switch"></label>
+
+</form>
+<details class="examples"><summary>Cargar un ejemplo</summary><div id="examples"></div></details>
+</section>
+<section class="card results" aria-labelledby="outtitle"><div class="sect"><div><p class="kicker">RESULTADO</p><h2 id="outtitle">Media virola</h2></div><span id="resultUnits" class="units">Cotas en mm</span></div>
+<p id="goreCurvedNotice" class="notice" hidden>Curvatura en revisión. Las siluetas de la izquierda son orientativas: aún no hay cotas de corte para gajos curvos. Pon el arco a 0° para volver al trazado de prueba del gajo recto.</p>
+<div id="metrics" class="metrics"></div><div id="patterns" class="patterns" hidden></div>
+<p id="panelNote" class="table-hint" hidden>Los dos paños van en espejo al montar. Las cotas de los cantos van en orden inverso; para las diagonales, sigue el dibujo de cada paño.</p>
+<p id="dirty" class="notice" hidden>Completa las medidas para actualizar el dibujo.</p>
+<p id="warning" class="notice" role="status" hidden></p>
+<div id="stepPanel" class="step" hidden><div class="step-head"><p class="kicker" id="stepNum"></p><button id="jumpHoles" type="button" hidden>Ir a los agujeros</button><button id="full" type="button">Ver trazado completo</button></div><h3 id="stepTitle" tabindex="-1" aria-live="polite"></h3><p id="stepText"></p><div class="step-nav"><button id="prev" type="button">Anterior</button><button id="next" type="button">Siguiente</button></div></div>
+<div class="drawing"><div class="drawtop"><span id="drawLabel">PERFIL DE CORTE</span><div class="zoom" aria-label="Ampliación del dibujo"><button id="minus" type="button" aria-label="Reducir dibujo">−</button><button id="resetZoom" type="button" aria-label="Restablecer ampliación">100%</button><button id="plus" type="button" aria-label="Ampliar dibujo">+</button></div></div><div id="canvas" class="canvas" tabindex="0" aria-label="Dibujo desplazable"></div><div class="legend"><span><i></i> Corte / trazo del paso</span><span><i></i> Trazado auxiliar</span><span id="selectionStatus" class="view-legend" aria-live="polite"></span><span id="goreLegend" hidden style="color:#7639a2">Morado discontinuo: perfil sin bordón</span><span>No a escala de impresión</span></div></div>
+<details id="tableDetails" class="table" open><summary>Tabla de medidas <span id="nmarks"></span></summary><p class="table-hint">Toca una fila para señalar esa medida en el dibujo.</p><div class="table-scroll"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div></details></section>
+</div>
+</section>
+</main><footer class="wrap">Vista previa para probar y ajustar en el PC. No genera PDF ni instala nada.</footer></body></html>

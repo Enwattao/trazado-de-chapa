@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.watta.trazadochapa" android:versionCode="2" android:versionName="1.0.1-beta">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+  <application android:label="Trazado de chapa" android:icon="@drawable/ic_trazado"
+      android:theme="@android:style/Theme.Material.Light.NoActionBar"
+      android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true"
+      android:supportsRtl="true">
+    <activity android:name=".TrazadoActivity" android:exported="true"
+        android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+        android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

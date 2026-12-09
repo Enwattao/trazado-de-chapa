@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="240" viewBox="0 0 352 240" role="img" aria-labelledby="title">
+ <title id="title">Tee europea: vista de frente</title>
+ <defs>
+  <path id="face" d="M66 41 H286 V138 L229 185 Q225 189 218 189 H134 Q127 189 123 185 L66 138 Z"/>
+  <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#647d88"/>
+   <stop offset=".08" stop-color="#b6c8cf"/>
+   <stop offset=".19" stop-color="#ecf2f1"/>
+   <stop offset=".28" stop-color="#b4cad2"/>
+   <stop offset=".42" stop-color="#6b8b9b"/>
+   <stop offset=".65" stop-color="#3c5965"/>
+   <stop offset=".83" stop-color="#344b57"/>
+   <stop offset="1" stop-color="#536c73"/>
+  </linearGradient>
+  <linearGradient id="shine">
+   <stop stop-color="#193642" stop-opacity=".29"/>
+   <stop offset=".43" stop-color="#fff" stop-opacity=".12"/>
+   <stop offset=".68" stop-color="#fff" stop-opacity=".06"/>
+   <stop offset="1" stop-color="#112e39" stop-opacity=".22"/>
+  </linearGradient>
+ </defs>
+ <ellipse cx="176" cy="199" rx="96" ry="5" fill="#243f46" opacity=".09"/>
+ <use href="#face" fill="url(#steel)" stroke="#38555e" stroke-width="1.8" stroke-linejoin="round"/>
+ <use href="#face" fill="url(#shine)"/>
+ <path d="M68 43 H284 M68 134 V47" fill="none" stroke="#edf4f2" stroke-opacity=".66" stroke-linecap="round"/>
+</svg>
