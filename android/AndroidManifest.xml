@@ -1,10 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.watta.trazadochapa" android:versionCode="2" android:versionName="1.0.1-beta">
   <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application android:label="Trazado de chapa" android:icon="@drawable/ic_trazado"
       android:theme="@android:style/Theme.Material.Light.NoActionBar"
       android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true"
       android:supportsRtl="true">
+    <provider android:name=".AppUpdates$DownloadProvider"
+        android:authorities="com.watta.trazadochapa.updates" android:exported="false"
+        android:grantUriPermissions="true"/>
     <activity android:name=".TrazadoActivity" android:exported="true"
         android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
         android:windowSoftInputMode="adjustResize">

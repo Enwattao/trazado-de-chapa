@@ -55,9 +55,16 @@ public final class TrazadoActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
+        AppUpdates updates = new AppUpdates(this);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
-                return !PAGE.equals(request.getUrl().toString());
+                String url = request.getUrl().toString();
+                if (request.isForMainFrame() && request.hasGesture() && "trazado://opciones".equals(url)
+                    && PAGE.equals(v.getUrl())) {
+                    updates.open();
+                    return true;
+                }
+                return !PAGE.equals(url);
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));

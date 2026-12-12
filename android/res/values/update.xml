@@ -1,0 +1,4 @@
+<resources>
+  <!-- Vacío hasta habilitar el canal HTTPS de distribución. No poner claves aquí. -->
+  <string name="update_feed_url" translatable="false"></string>
+</resources>
