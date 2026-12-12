@@ -28,7 +28,7 @@ function setGoreZoom(next){
 $("goreZoomIn").addEventListener("click",()=>setGoreZoom(Math.min(300,goreZoom+50)));
 $("goreZoomOut").addEventListener("click",()=>setGoreZoom(Math.max(100,goreZoom-50)));
 $("goreZoomReset").addEventListener("click",()=>setGoreZoom(100));
-const goreModes=[["banana","Banana"],["wheel","Molinete"],["spiral","Espiral"]];
+const goreModes=[["banana","Curva ancha"],["wheel","Curva hacia la punta"],["spiral","Giro progresivo"]];
 $("goreFormats").replaceChildren(...goreModes.map(([key,title])=>btn(title,()=>{goreShape=key;renderGore()},key===goreShape)));
 const pFmt=new Intl.NumberFormat("es-ES",{useGrouping:false,maximumFractionDigits:2});
 const goreOpts=()=>{
