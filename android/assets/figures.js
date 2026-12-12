@@ -144,9 +144,8 @@ function parallelGuide(plot,points,{length,bead=0,hole=false}={}){
  if(!hole)plot.cols=["Marca","Desde el cero","Altura de corte"];
  return plot;
 }
-function branch({main,leg,h,n,seam,bead=0},angle,crossPiece=false){
+function branch({main,leg,h,n,seam},angle,crossPiece=false){
  pos(main,leg,h);integer(n,8,72);
- if(!Number.isFinite(bead)||bead<0)throw issue("El disco / bordón no puede ser negativo.","bead");
  if(!Number.isFinite(angle)||angle<=0||angle>90)throw Error("El ángulo entre ejes debe ser mayor que 0° y como máximo 90°.");
  if(leg>main)throw issue("El ramal no puede ser más ancho que el tubo principal.","leg","main");
  const R=main/2,r=leg/2,t=angle*T/360,s=Math.sin(t),c=Math.cos(t);
@@ -161,15 +160,11 @@ function branch({main,leg,h,n,seam,bead=0},angle,crossPiece=false){
  });
  // z + c*r*sqrt(1-y²/r²) reaches its maximum at y=0.
  if(h<=(R+c*r)/s)throw issue("La altura desde el cruce de ejes debe superar "+mm((R+c*r)/s)+" para que no se corte la boca del ramal.","h");
- const net=samples.map((v,i)=>[i*Math.PI*leg/n,v.head]);
- const pts=net.map(([x,y])=>[x,y+bead]), last=pts.at(-1), origin=[0,0];
+ const pts=samples.map((v,i)=>[i*Math.PI*leg/n,v.head]), last=pts.at(-1), origin=[0,0];
  const title=seam==="short"?"Costura a lo corto":"Costura a lo largo";
  const ramal=samplePlot(seam?title:crossPiece?"Ramal × 2":"Perfil del ramal",pts,origin,{outline:[[0,0],...pts,[last[0],0],[0,0]],reference:[{a:[0,0],b:[last[0],0],i:0}],seed:"Tira una base de "+mm(last[0])+" desde la boca recta y divídela en "+n+" intervalos iguales.",metrics:[["Desarrollo del ramal",mm(last[0])],["Separación",mm(last[0]/n)],["Ángulo entre ejes",angle+"°"]]});
- if(!crossPiece)parallelGuide(ramal,pts,{length:last[0],bead});
+ if(!crossPiece)parallelGuide(ramal,pts,{length:last[0]});
  if(seam){
-  ramal.cols=["Marca","Desde el cero","Altura neta","Altura de corte"];
-  ramal.rows=pts.map(([x,y],i)=>[String(i),mm(x),mm(net[i][1]),mm(y)]);
-  ramal.warning="Plantilla de prueba. Verifica el encaje en taller antes de cortar."+(bead?" Disco / bordón de "+mm(bead)+" añadido solo al perfil del injerto, medido por las paralelas.":" Sin margen de bordón añadido.");
   ramal.seamAngle=phase;
   ramal.seamLines=[[origin,pts[0]],[[last[0],0],last]];
   ramal.steps[0].text+=" El cero coincide con la costura, en el punto más "+(seam==="short"?"corto":"largo")+".";
@@ -393,7 +388,7 @@ const defs=[
  group("euTee","Tee europea","Tres bocas rectas. Traza una mitad y refleja la otra.","Largo entre las bocas laterales. La altura de la salida inferior se mide desde el eje de los laterales hasta la boca de base. El bordón se añade a las tres bocas, nunca a la unión de las mitades. Sin giro ni solape.",[f("teeLeft","Boca izquierda"),f("teeRight","Boca derecha"),f("teeBase","Boca base"),f("L","Largo total"),f("h","Altura salida base"),div("n","Divisiones por cuarto"),f("bead","Bordón / disco")],[200,200,200,400,200,3,0],europeanTee),
  {...group("miterElbow","Escuadras","Codo a inglete de dos tramos redondos del mismo diámetro, como en la foto.","Mide cada largo desde la boca recta hasta donde se cruzan los ejes. El ángulo es el giro completo. Desarrollo sin solape.",[f("p","Desarrollo de chapa"),f("L","Largo al eje · tramo 1"),f("M","Largo al eje · tramo 2"),f("angle","Giro de la escuadra","°"),div("n","Paralelas"),f("bead","Bordón / disco")],[700,240,240,90,12,0],miterElbow),examples:[["Escuadra 90° · tramos iguales",[700,240,240,90,12,0]],["Giro 45° · largos distintos",[700,240,300,45,24,0]]]},
 
- group("branch","Injerto","Boca de lobo con costura al punto más corto o más largo del ramal.","Ángulo entre los dos ejes: Escribe un número entero de 1° a 90°; 90° es perpendicular. Mide la altura por el eje del ramal, desde el cruce hasta su boca recta.",[f("main","Ø principal"),f("leg","Ø ramal"),f("angle","Ángulo del injerto","°",1),f("h","Altura desde ejes"),div(),f("bead","Disco / bordón")],[400,200,90,480,24,0],v=>{integer(v.angle,1,90,"angle");return branch({...v,seam:v.seam??"short"},v.angle);}),
+ group("branch","Injerto","Boca de lobo con costura al punto más corto o más largo del ramal.","Ángulo entre los dos ejes: Escribe un número entero de 1° a 90°; 90° es perpendicular. Mide la altura por el eje del ramal, desde el cruce hasta su boca recta.",[f("main","Ø principal"),f("leg","Ø ramal"),f("angle","Ángulo del injerto","°",1),f("h","Altura desde ejes"),div()],[400,200,90,480,24],v=>{integer(v.angle,1,90,"angle");return branch({...v,seam:v.seam??"short"},v.angle);}),
  group("teeStd","T de tres bocas","T estándar: tubo principal pasante y un ramal a 90°.","No es la tee europea. El largo del tramo pasante depende de la instalación.",[f("main","Ø principal"),f("leg","Ø ramal"),f("h","Altura desde ejes"),div()],[400,300,350,24],v=>branch(v,90)),
  group("reducerX","Reducción excéntrica","Dos bocas redondas paralelas con sus centros desplazados.","Desplazamiento en X con signo. Para un lado a ras: (Ø mayor − Ø menor) / 2.",[f("big","Ø mayor"),f("small","Ø menor"),f("h","Altura"),f("x","Desplazamiento X"),div(),div("p","Paños (1, 2 o 4)")],[500,300,350,100,24,2],reducerX),
  group("squareShift","Tolva a redondo excéntrica","Cuatro paños con la boca redonda trasladada.","X e Y llevan signo. La altura es perpendicular al rectángulo.",[f("a","Base A"),f("b","Base B"),f("dia","Ø redondo"),f("h","Altura"),f("x","Desplazamiento X"),f("y","Desplazamiento Y"),div("n","Tramos por paño")],[550,450,280,350,120,-50,6],v=>squareRound({...v,tilt:0})),
