@@ -1,16 +1,13 @@
-# Trazado de chapa · copia del proyecto
-Esta copia recoge la versión de prueba **1.0.1**, que Watta confirmó que abre en su tablet. Es independiente de Inventario y Almacén.
+# Trazado de chapa
 
-- **android/**: código editable de la app. En `assets` están la interfaz, el modo guiado, las cotas y los dibujos. En `src` y `res` están el arranque en Android y el icono.
-- **apk/**: instalador 1.0.1 ya firmado. Puedes volver a instalar esa copia.
-- **Vista previa privada**: https://trazado-chapa-watta.amazingbetta8.chatgpt.site, versión 30 equivalente en cálculos.
+Aplicación Android para calcular trazados de chapa de calorifugado. El código de Android está en `android/`. El dibujo, la tabla de cotas y el modo guiado funcionan sin conexión.
 
-Para seguir editando, descomprime el ZIP en una carpeta llamada «Trazado de chapa». Abre la carpeta del proyecto en tu editor. Puedes abrir `android/assets/index.html` para revisar la interfaz sin instalar.
+## Instalar y actualizar
 
-## Para volver a compilar
-El script `android/build-apk.sh` usa Bash (en Windows, por ejemplo WSL), Android SDK 35, Build Tools 35.0.0, un JDK con javac y Python 3. Indica el SDK en `ANDROID_HOME` y, si usas otro directorio de Build Tools, en `ANDROID_BUILD_TOOLS`. El script también admite `ECJ_JAR` como alternativa a javac. El APK queda en `android/build`.
-
-El ZIP no incluye la clave de firma ni su contraseña. Para actualizar la app instalada sin borrarla, una nueva versión debe conservar la misma firma y tener un número de versión interno superior. El instalador que va en este ZIP conserva la firma con la que se entregó la app.
+- [Descargar APK 1.0.5](https://raw.githubusercontent.com/Enwattao/trazado-de-chapa/main/apk/Trazado-de-Chapa-1.0.5.apk) para Android 10 o superior.
+- Si ya está instalada, actualiza encima, sin desinstalar. A partir de 1.0.4, **Opciones → Actualizar app** descarga nuevas versiones dentro de la app y Android pide confirmación.
+- [Instrucciones para publicar actualizaciones](android/ACTUALIZACIONES.md). El repositorio no incluye la clave de firma.
 
 ## Antes de cortar
-Los dibujos y cotas de la Tee europea y del Zepelín siguen pendientes de comprobar con plantillas de taller. La Tee tiene tres bocas, sin giro; el bordón solo se añade en las bocas, no en la unión de mitades.
+
+Contrasta las cotas con una plantilla conocida. El Zepelín recto sigue en prueba y sus estilos curvos solo tienen una vista orientativa, sin cotas de corte. La Tee europea también conserva su aviso de comprobación.
