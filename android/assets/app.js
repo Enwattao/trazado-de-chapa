@@ -157,7 +157,7 @@ $("pieces").replaceChildren(...families.map(([label,keys])=>{
   const pending=!defs[k],b=btn("",()=>pending?openSketch(k):choose(k));b.className="part-tile"+(pending?" pending":"");
   b.append(catalogImage(k));
   b.append(el("strong",pending?sketches[k][0]:defs[k].name));
-  if(pending||defs[k].run)b.append(el("small",pending?"Pendiente de plantilla":"Prueba"));
+  if(pending||(defs[k].run&&!["miterElbow","reducerX","squareShift"].includes(k)))b.append(el("small",pending?"Pendiente de plantilla":"Prueba"));
   return b;
  }));
  section.append(heading,grid);return section;
@@ -378,12 +378,21 @@ function signals(){
  $("dirty").hidden=!dirty;
  $("resetZoom").textContent=zoom+"%";$("minus").disabled=zoom===75;$("plus").disabled=zoom===250;
 }
+$("goreTryPattern").addEventListener("click",()=>{
+ if(piece!=="gore")return;
+ goreAngle=0;$("goreArc").value="0";goreFocus="";panel=0;idx=0;picked=null;
+ render();
+ const target=project?$("outtitle"):$("error");
+ target.focus({preventScroll:true});target.scrollIntoView({block:"start"});
+});
 function render(){
  signals();
  renderGore();
  renderLive();
  const curved=piece==="gore"&&goreAngle>0&&!!project;
  $("goreCurvedNotice").hidden=!curved;
+ $("goreTryPattern").textContent=curved?"Volver a 0° y ver trazado recto":"Ver trazado recto de prueba";
+ $("goreTryPattern").disabled=!project;
  $("resultUnits").hidden=curved;
  $("outtitle").closest(".results").classList.toggle("gore-curved",curved);
  if(curved){
