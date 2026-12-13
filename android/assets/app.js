@@ -157,7 +157,7 @@ $("pieces").replaceChildren(...families.map(([label,keys])=>{
   const pending=!defs[k],b=btn("",()=>pending?openSketch(k):choose(k));b.className="part-tile"+(pending?" pending":"");
   b.append(catalogImage(k));
   b.append(el("strong",pending?sketches[k][0]:defs[k].name));
-  if(pending||(defs[k].run&&!["miterElbow","reducerX","squareShift"].includes(k)))b.append(el("small",pending?"Pendiente de plantilla":"Prueba"));
+  if(pending||(defs[k].run&&!["miterElbow","branch","reducerX","squareShift","roundRect","euTee"].includes(k)))b.append(el("small",pending?"Pendiente de plantilla":"Prueba"));
   return b;
  }));
  section.append(heading,grid);return section;
